@@ -23,9 +23,9 @@ public class Demo1 {
 //2)create a statement
 		Statement stmt = con.createStatement();
 		
-//		String str="INSERT INTO INSTAGRAM VALUES('c',3)";
-//		String str1="update instagram set name='sam' where id =3";
-		String str2="delete from instagram where id =3";
+//		String str="INSERT INTO DATABASE_NAME VALUES('c',3)";
+//		String str1="update database_name set name='sam' where id =3";
+		String str2="delete from database_name where id =3";
 		
 		
 //3)execute statement
@@ -65,10 +65,10 @@ public class Demo2 {
 //2)create a statement
 		Statement stmt = con.createStatement();
 		
-//		String str="INSERT INTO INSTAGRAM VALUES('c',3)";
-//		String str1="update instagram set name='sam' where id =3";
-//		String str2="delete from instagram where id =3";
-		String str3="select name,id from instagram";
+//		String str="INSERT INTO DATABASENAME VALUES('c',3)";
+//		String str1="update database_name set name='sam' where id =3";
+//		String str2="delete from databse_name where id =3";
+		String str3="select name,id from database_name";
 		
 		
 //3)execute statement and 4) store data in result set
@@ -93,3 +93,4 @@ public class Demo2 {
 	}
 
 }
+
