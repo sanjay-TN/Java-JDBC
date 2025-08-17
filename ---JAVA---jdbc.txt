@@ -1,0 +1,95 @@
+JDBC--java database connection.
+JDBC needs
+	*)java(JDK)
+	*)Eclipse or other ide
+	*)MySQL JDBC Driver
+
+steps to connect database for insert, update, delete commands.[DML command].
+-->create a connection.
+-->create a statement/query.
+-->execute the statement/query.
+-->close the connection.
+Example:---
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+public class Demo1 {
+
+	public static void main(String[] args) throws SQLException {
+//1) create a connection
+		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/DATABASE_NAME","root","PASSWORD");
+		
+//2)create a statement
+		Statement stmt = con.createStatement();
+		
+//		String str="INSERT INTO INSTAGRAM VALUES('c',3)";
+//		String str1="update instagram set name='sam' where id =3";
+		String str2="delete from instagram where id =3";
+		
+		
+//3)execute statement
+//		stmt.execute(str);
+//		stmt.execute(str1);
+		stmt.execute(str2);
+		
+//4)close the connection
+		con.close();
+		
+		
+		System.out.println("executed...");
+
+	}
+}
+--------------------------------------------------------------------------------------
+
+
+steps to connect database for select command.[DQL command].
+-->create a connection.
+-->create a statement/query.
+-->execute the statement/query.
+-->store the results in result set.
+-->close the connection.
+Example:----
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+public class Demo2 {
+
+	public static void main(String[] args) throws SQLException {
+//1) create a connection
+		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/DATABASENAME","root","PASSWORD");
+		
+//2)create a statement
+		Statement stmt = con.createStatement();
+		
+//		String str="INSERT INTO INSTAGRAM VALUES('c',3)";
+//		String str1="update instagram set name='sam' where id =3";
+//		String str2="delete from instagram where id =3";
+		String str3="select name,id from instagram";
+		
+		
+//3)execute statement and 4) store data in result set
+//		stmt.execute(str);
+//		stmt.execute(str1);
+//		stmt.execute(str2);
+		ResultSet rs=stmt.executeQuery(str3);
+		while(rs.next())
+		{
+			String n=rs.getString("name");
+			int i=rs.getInt("id");
+			System.out.println(n+" "+i);
+		}
+		
+		
+//5)close the connection
+		con.close();
+		
+		
+		System.out.println("executed...");
+
+	}
+
+}
